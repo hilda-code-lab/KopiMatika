@@ -185,6 +185,7 @@ details.help ul{margin:8px 0 0;padding-left:20px}
 .modal-card{position:relative;background:var(--cream);border-radius:20px;max-width:620px;width:100%;max-height:92vh;overflow:auto;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .modal-card .x{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:var(--milk);font-size:1.4rem;cursor:pointer;line-height:1}
 .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fgrid.fgrid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 
 /* calculator */
 .fab{position:fixed;right:18px;bottom:18px;z-index:40;border:0;border-radius:99px;background:var(--espresso);color:#fff;padding:14px 20px;font-weight:700;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.35)}
@@ -254,7 +255,8 @@ details.help ul{margin:8px 0 0;padding-left:20px}
         <h1>Kopi<b>Matika</b></h1>
         <div class="tagline">Seduh Logika, Racik Untung.</div>
         <p>Jadilah penjaga <strong>Kedai Kopi Abah</strong>. Hitung kembalian pelanggan, tentukan harga sanger, dan prediksi labamu sendiri. Dalam <strong>3 hari</strong>, kumpulkan laba untuk membayar sewa kedai!</p>
-        <p class="small" style="color:#cdb99c">&#9201; &plusmn;4 menit &middot; Tanpa daftar &middot; Cocok untuk SMP, SMA, dan umum</p>
+        <p class="small" style="color:#cdb99c">&#9201; &plusmn;4 menit &middot; Tanpa daftar &middot; Fokus SMP (aritmetika sosial &amp; hubungan linear) dan pemula SMA</p>
+        <p class="small" style="color:#cdb99c">Materi: diskon, modal, omzet, laba-rugi, dan hubungan harga dengan jumlah pembeli.</p>
       </div>
       <div class="start-card">
         <h3>Mulai Bermain</h3>
@@ -292,8 +294,11 @@ details.help ul{margin:8px 0 0;padding-left:20px}
   <div class="section band">
     <div class="container">
       <h2>Fitur KopiMatika</h2>
-      <p class="lead">Siswa bermain gratis. Guru dan sekolah mendapat alat bantu ajar tambahan.</p>
-      <div class="grid-4" id="premGrid"></div>
+      <p class="lead">Fitur prototipe yang dapat dicoba gratis dipisahkan dari rencana fitur berbayar yang masih divalidasi.</p>
+      <h3 class="center">Tersedia di Prototipe (Gratis dicoba saat pameran)</h3>
+      <div class="grid-4" id="premFreeGrid"></div>
+      <h3 class="center" style="margin-top:28px">Rencana Fitur Berbayar (Tahap Validasi / Belum Rilis)</h3>
+      <div class="grid-4" id="premPlanGrid"></div>
       <div class="center" style="margin-top:26px">
         <button class="btn dark lg" type="button" id="leadBtn">&#128236; Tertarik jadi pengguna awal?</button>
         <p class="small muted" style="margin-top:8px">Tinggalkan kontakmu untuk uji coba gratis di kelas.</p>
@@ -309,7 +314,7 @@ details.help ul{margin:8px 0 0;padding-left:20px}
         <div class="card price-card"><h3>Gratis</h3><div class="muted small">Untuk siswa</div><div class="p">Rp0</div>
           <ul><li>Kedai Kopi Abah, 3 hari</li><li>Kasir + prediksi laba</li><li>Rapor &amp; papan peringkat</li></ul></div>
         <div class="card price-card hl"><h3>Kelas</h3><div class="muted small">Untuk guru</div><div class="p">Rp50-75 rb<small class="muted" style="font-size:.9rem"> /bln</small></div>
-          <ul><li>Mode Guru: atur angka &amp; target</li><li>Cetak rapor siswa</li><li>Dashboard kelas &amp; modul ajar (segera)</li></ul></div>
+          <ul><li>Rencana: Dashboard Kelas</li><li>Rencana: Modul Ajar &amp; LKPD</li><li>Belum dirilis; harga masih divalidasi</li></ul></div>
         <div class="card price-card"><h3>Sekolah / Bimbel</h3><div class="muted small">Untuk institusi</div><div class="p">Rp1-3 jt<small class="muted" style="font-size:.9rem"> /thn</small></div>
           <ul><li>Banyak kelas &amp; guru</li><li>Skenario daerah kustom</li><li>Pelatihan guru singkat</li></ul></div>
       </div>
@@ -401,7 +406,7 @@ details.help ul{margin:8px 0 0;padding-left:20px}
             <input type="text" id="st-val" inputmode="numeric" autocomplete="off" value="30" aria-label="Jumlah stok">
             <button type="button" id="st-plus" aria-label="Tambah stok">+</button>
           </div>
-          <span class="hint">Bilangan bulat 0 sampai 100.</span>
+          <span class="hint" id="st-hint">Bilangan bulat 0 sampai 100.</span>
         </label>
         <label class="f">&#9997;&#65039; Prediksi laba hari ini (Rp)
           <input type="text" id="pred" class="money" inputmode="numeric" autocomplete="off" placeholder="mis. 85.000 (boleh negatif jika rugi)">
@@ -484,8 +489,9 @@ details.help ul{margin:8px 0 0;padding-left:20px}
       </div>
     </div>
     <div class="actions no-print" style="margin:22px 0 10px">
-      <button class="btn primary lg" type="button" id="r-again">&#8635; Main Lagi</button>
-      <button class="btn lg" type="button" id="r-print">&#128424; Cetak Rapor <small class="muted">(Premium demo)</small></button>
+      <button class="btn primary lg" type="button" id="r-again">&#8635; Mulai Sesi Baru</button>
+      <button class="btn lg" type="button" id="r-change-player">&#128100; Ganti Pemain</button>
+      <button class="btn lg" type="button" id="r-print">&#128424; Cetak / Simpan PDF</button>
       <button class="btn dark lg" type="button" data-lead>&#128236; Jadi pengguna awal</button>
     </div>
     <p class="small muted no-print" style="margin-bottom:40px">Tips: pada jendela cetak, pilih "Simpan sebagai PDF" untuk mendapatkan rapor digital.</p>
@@ -521,13 +527,12 @@ details.help ul{margin:8px 0 0;padding-left:20px}
 <div class="modal no-print" id="m-guru" hidden role="dialog" aria-modal="true" aria-label="Mode Guru">
   <div class="modal-card">
     <button class="x" type="button" data-close aria-label="Tutup">&times;</button>
-    <span class="eyebrow">Fitur Premium (demo aktif)</span>
+    <span class="eyebrow">Tersedia di Prototipe &middot; Gratis dicoba saat pameran</span>
     <h2>Mode Guru</h2>
     <p class="muted small">Atur angka permainan sesuai materi kelasmu. Perubahan berlaku untuk permainan berikutnya di perangkat ini.</p>
-    <div class="fgrid">
+    <div class="fgrid fgrid-2">
       <label class="f">Target laba 3 hari (Rp)<input type="text" id="g-target" class="money" inputmode="numeric"></label>
       <label class="f">Biaya tetap harian (Rp)<input type="text" id="g-fixed" class="money" inputmode="numeric"></label>
-      <span></span>
     </div>
     <div class="fgrid">
       <label class="f">Modal/gelas Hari 1<input type="text" id="g-c1" class="money" inputmode="numeric"></label>
@@ -539,6 +544,7 @@ details.help ul{margin:8px 0 0;padding-left:20px}
       <label class="f">Pembeli @Rp8.000 Hari 2<input type="text" id="g-n2" class="money" inputmode="numeric"></label>
       <label class="f">Pembeli @Rp8.000 Hari 3<input type="text" id="g-n3" class="money" inputmode="numeric"></label>
     </div>
+    <p class="small muted" id="g-n-limit"></p>
     <div class="err" id="g-err" role="alert"></div>
     <div class="actions">
       <button class="btn primary" type="button" id="g-save">Simpan</button>
@@ -634,7 +640,7 @@ function validParams(p){
   if(!p || typeof p !== 'object') return false;
   if(!isInt(p.fixed,0,200000) || !isInt(p.target,1,5000000)) return false;
   if(!Array.isArray(p.days) || p.days.length !== NDAY) return false;
-  return p.days.every(function(d){ return d && isInt(d.c,500,15000) && isInt(d.n,0,200); });
+  return p.days.every(function(d){ return d && isInt(d.c,500,15000) && isInt(d.n,0,SMAX); });
 }
 var params = (function(){ var p = lsGet(K.params, null); return validParams(p) ? p : clone(DEFAULTS); })();
 
@@ -822,7 +828,7 @@ function nextOrder(){
 /* ====== STRATEGI ====== */
 function showStrategi(){
   var d = params.days[S.day]; var ev = EVENTS[S.day];
-  S.price = P_REF; S.stock = 30;
+  S.price = P_REF; S.stock = Math.min(SMAX, demand(d.n, P_REF));
   show('s-strategi'); updateBar('Strategi');
   $('s-eyebrow').textContent = 'Hari ' + (S.day+1) + ' dari 3 \u00B7 Fase 2 dari 3';
   $('e-ico').textContent = ev.icon; $('e-title').textContent = ev.title; $('e-text').textContent = ev.text;
@@ -837,6 +843,7 @@ function showStrategi(){
   }
   $('e-chips').innerHTML = chips;
   $('helpBox').open = (S.day === 0);
+  $('st-hint').textContent = 'Bilangan bulat 0 sampai ' + SMAX + '.';
   $('pred').value = ''; $('s-err').textContent = '';
   setPrice(S.price); setStock(S.stock);
   $('openBtn').disabled = false;
@@ -991,13 +998,14 @@ function fillGuru(){
   var fmtI = function(n){ return group(String(n)); };
   $('g-target').value = fmtI(params.target); $('g-fixed').value = fmtI(params.fixed);
   for(var i=0;i<NDAY;i++){ $('g-c'+(i+1)).value = fmtI(params.days[i].c); $('g-n'+(i+1)).value = fmtI(params.days[i].n); }
+  $('g-n-limit').textContent = 'Jumlah pembeli per hari harus 0 sampai ' + SMAX + ', sama dengan batas stok permainan.';
   $('g-err').textContent = '';
   $('g-info').textContent = 'Data tersimpan: ' + lsGet(K.sessions, []).length + ' pemain, ' + lsGet(K.leads, []).length + ' pengguna awal.';
 }
 function saveGuru(){
   var p = {fixed:parseNum($('g-fixed').value), target:parseNum($('g-target').value), days:[]};
   for(var i=1;i<=NDAY;i++) p.days.push({c:parseNum($('g-c'+i).value), n:parseNum($('g-n'+i).value)});
-  if(!validParams(p)){ $('g-err').textContent = 'Periksa angkanya: target 1 - 5.000.000; biaya tetap 0 - 200.000; modal 500 - 15.000; pembeli 0 - 200.'; return; }
+  if(!validParams(p)){ $('g-err').textContent = 'Periksa angkanya: target 1 - 5.000.000; biaya tetap 0 - 200.000; modal 500 - 15.000; pembeli 0 - ' + SMAX + '.'; return; }
   params = p; lsSet(K.params, p); refreshHome();
   $('g-err').textContent = ''; $('g-info').textContent = 'Tersimpan. Berlaku untuk permainan berikutnya.';
 }
@@ -1054,16 +1062,18 @@ var PREM = [
 ];
 function renderPrem(){
   var it = lsGet(K.interest, {});
-  $('premGrid').innerHTML = PREM.map(function(p){
+  var card = function(p){
     var c = it[p.k] || 0;
     if(p.on){
-      return '<div class="card prem"><span class="tag on">DEMO AKTIF</span><div class="ico">' + p.ico + '</div><h3>' + p.t + '</h3><p class="muted small" style="margin:0">' + p.d + '</p><div class="cnt">Untuk: ' + p.who + '</div>' +
-        (p.k === 'mode_guru' ? '<button class="btn sm" type="button" data-open="m-guru">Coba sekarang</button>' : '<div class="small muted">Tersedia di Rapor Akhir</div>') + '</div>';
+      return '<div class="card prem"><span class="tag on">GRATIS \u00B7 PROTOTIPE</span><div class="ico">' + p.ico + '</div><h3>' + p.t + '</h3><p class="muted small" style="margin:0">' + p.d + '</p><div class="cnt">Untuk: ' + p.who + '</div>' +
+        (p.k === 'mode_guru' ? '<button class="btn sm" type="button" data-open="m-guru">Coba sekarang</button>' : '<div class="small muted">Gunakan tombol Cetak / Simpan PDF di Rapor.</div>') + '</div>';
     }
     var done = clickedInterest[p.k];
-    return '<div class="card prem locked"><span class="tag">\uD83D\uDD12 SEGERA</span><div class="ico">' + p.ico + '</div><h3>' + p.t + '</h3><p class="muted small" style="margin:0">' + p.d + '</p><div class="cnt">Untuk: ' + p.who + ' \u00B7 \uD83D\uDC4D ' + c + ' berminat</div>' +
+    return '<div class="card prem locked"><span class="tag">RENCANA \u00B7 BELUM RILIS</span><div class="ico">' + p.ico + '</div><h3>' + p.t + '</h3><p class="muted small" style="margin:0">' + p.d + '</p><div class="cnt">Untuk: ' + p.who + ' \u00B7 \uD83D\uDC4D ' + c + ' berminat</div>' +
       '<button class="btn sm" type="button" data-interest="' + p.k + '"' + (done ? ' disabled' : '') + '>' + (done ? 'Tercatat \u2713' : 'Saya mau fitur ini') + '</button></div>';
-  }).join('');
+  };
+  $('premFreeGrid').innerHTML = PREM.filter(function(p){return p.on;}).map(card).join('');
+  $('premPlanGrid').innerHTML = PREM.filter(function(p){return !p.on;}).map(card).join('');
 }
 function addInterest(k){
   if(clickedInterest[k]) return;
@@ -1110,7 +1120,8 @@ function init(){
   $('openBtn').addEventListener('click', openShop);
   $('l-next').addEventListener('click', nextDay);
 
-  $('r-again').addEventListener('click', function(){ $('nameInput').value = S ? S.nama : ''; S = null; show('s-home'); });
+  $('r-again').addEventListener('click', function(){ $('nameInput').value = S ? S.nama : ''; startGame(); });
+  $('r-change-player').addEventListener('click', function(){ S = null; $('nameInput').value = ''; $('nameErr').textContent = ''; show('s-home'); $('nameInput').focus(); });
   $('r-print').addEventListener('click', function(){ window.print(); });
 
   $('fab').addEventListener('click', function(){ var c = $('calc'); c.hidden = !c.hidden; if(!c.hidden) $('calcIn').focus(); });
